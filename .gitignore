@@ -20,6 +20,7 @@ Storage/sessions/*
 # Database backups (may contain personal data / password hashes)
 Storage/backups/*
 !Storage/backups/.gitkeep
+Storage/concurrency-tests/
 
 # Dependencies (if added later)
 vendor/

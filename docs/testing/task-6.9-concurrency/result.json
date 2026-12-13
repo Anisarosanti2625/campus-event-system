@@ -1,149 +1,196 @@
 {
-  "task": "TASK 6.9",
-  "scenario": "100 permintaan klaim hampir bersamaan dengan sisa kuota 5",
-  "generated_at": "2026-12-11T11:58:39.524Z",
-  "environment": {
-    "php": "8.2.12 (XAMPP)",
-    "database": "MariaDB 10.4.32",
-    "web_server": "Apache (XAMPP, mpm_winnt ThreadsPerChild=150)",
-    "mysql_max_connections": 151,
-    "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
-    "test_database": "campus_event_system_test",
-    "main_database": "campus_event_system"
-  },
-  "isolation": {
-    "test_database": "campus_event_system_test",
-    "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
-    "main_database_snapshot_unchanged": true
-  },
-  "setup": {
-    "seeded_mahasiswa": 100,
-    "seeded_event_id": 1,
-    "event_quota": 5
-  },
-  "http_summary": {
-    "total_requests": 100,
-    "success": 5,
-    "quota_rejected": 95,
-    "duplicate_rejected": 0,
-    "unexpected": 0,
-    "max_in_flight": 100,
-    "wall_time_ms": 13657,
-    "latency_ms": {
-      "min": 883.69,
-      "avg": 1950.63,
-      "p50": 1826.66,
-      "p95": 3264.64,
-      "max": 3364.02
+    "task": "TASK 6.9",
+    "scenario": "100 permintaan klaim hampir bersamaan dengan sisa kuota 5",
+    "generated_at": "2026-12-13T08:13:24+00:00",
+    "run_label": "pengujian-ulang-2026-12-13",
+    "environment": {
+        "php": "8.2.12 (Apache mod_php, XAMPP)",
+        "database": "10.4.32-MariaDB",
+        "mysql_max_connections": 151,
+        "web_server": "Apache (XAMPP, mpm_winnt ThreadsPerChild=150)",
+        "http_client": "Node.js 24 (http.Agent maxSockets=100, keepAlive)",
+        "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
+        "test_database": "campus_event_system_test",
+        "main_database": "campus_event_system"
     },
-    "winner_retry": {
-      "attempted": 5,
-      "rejected_as_duplicate": 5,
-      "all_rejected_as_duplicate": true
+    "isolation": {
+        "test_database": "campus_event_system_test",
+        "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
+        "test_event_visible_via_http": true,
+        "main_database_event_name_matches": 0,
+        "main_database_snapshot_unchanged": true
     },
-    "loser_retry": {
-      "attempted": 1,
-      "rejected_as_quota": true,
-      "status": 409,
-      "code": "QUOTA_EXHAUSTED"
-    }
-  },
-  "db_assertions": {
-    "tickets_in_event": 5,
-    "distinct_users_in_event": 5,
-    "duplicate_user_groups": 0,
-    "total_ticket_codes": 5,
-    "distinct_ticket_codes": 5,
-    "tickets_other_events": 0,
-    "total_tickets_in_db": 5,
-    "quota": 5,
-    "tickets_issued_column": 5,
-    "issued_equals_actual": true,
-    "no_overselling_count": true,
-    "no_overselling_column": true,
-    "no_duplicate_users": true,
-    "no_duplicate_codes": true,
-    "distinct_users_equal_tickets": true,
-    "only_event_has_tickets": true
-  },
-  "criteria": [
-    {
-      "id": "total_requests",
-      "description": "Mengirim 100 permintaan klaim secara bersamaan",
-      "expected": "100",
-      "actual": 100,
-      "pass": true
+    "setup": {
+        "seeded_mahasiswa": 100,
+        "seeded_event_id": 1,
+        "event_quota": 5,
+        "login_sessions_ready": 100,
+        "login_wall_time_ms": 39196
     },
-    {
-      "id": "true_concurrency",
-      "description": "Request benar-benar berjalan bersamaan (bukan serial)",
-      "expected": "max_in_flight tinggi",
-      "actual": 100,
-      "pass": true
+    "http_summary": {
+        "total_requests": 100,
+        "success": 5,
+        "quota_rejected": 95,
+        "duplicate_rejected": 0,
+        "unexpected": 0,
+        "max_in_flight": 100,
+        "wall_time_ms": 7230,
+        "latency_ms": {
+            "min": 974.35,
+            "avg": 6159.11,
+            "p50": 6144.69,
+            "p95": 7099.13,
+            "max": 7142.4
+        },
+        "winner_retry": {
+            "attempted": 5,
+            "rejected_as_duplicate": 5,
+            "all_rejected_as_duplicate": true,
+            "results": [
+                {
+                    "nim": "T2600001",
+                    "status": 409,
+                    "code": "TICKET_ALREADY_CLAIMED"
+                },
+                {
+                    "nim": "T2600003",
+                    "status": 409,
+                    "code": "TICKET_ALREADY_CLAIMED"
+                },
+                {
+                    "nim": "T2600007",
+                    "status": 409,
+                    "code": "TICKET_ALREADY_CLAIMED"
+                },
+                {
+                    "nim": "T2600023",
+                    "status": 409,
+                    "code": "TICKET_ALREADY_CLAIMED"
+                },
+                {
+                    "nim": "T2600034",
+                    "status": 409,
+                    "code": "TICKET_ALREADY_CLAIMED"
+                }
+            ]
+        },
+        "loser_retry": {
+            "attempted": 1,
+            "rejected_as_quota": true,
+            "status": 409,
+            "code": "QUOTA_EXHAUSTED"
+        }
     },
-    {
-      "id": "max_5_success",
-      "description": "Maksimal 5 permintaan berhasil",
-      "expected": "5",
-      "actual": 5,
-      "pass": true
+    "db_assertions": {
+        "tickets_in_event": 5,
+        "distinct_users_in_event": 5,
+        "duplicate_user_groups": 0,
+        "total_ticket_codes": 5,
+        "distinct_ticket_codes": 5,
+        "tickets_other_events": 0,
+        "total_tickets_in_db": 5,
+        "quota": 5,
+        "tickets_issued_column": 5,
+        "issued_equals_actual": true,
+        "no_overselling_count": true,
+        "no_overselling_column": true,
+        "no_duplicate_users": true,
+        "no_duplicate_codes": true,
+        "distinct_users_equal_tickets": true,
+        "only_event_has_tickets": true
     },
-    {
-      "id": "rejected_quota",
-      "description": "Sisa permintaan ditolak karena kuota habis",
-      "expected": "95",
-      "actual": 95,
-      "pass": true
-    },
-    {
-      "id": "no_unexpected",
-      "description": "Tidak ada respons error tak terduga (mis. 500)",
-      "expected": "0",
-      "actual": 0,
-      "pass": true
-    },
-    {
-      "id": "no_duplicate_tickets",
-      "description": "Tidak ada tiket ganda per Mahasiswa/event",
-      "expected": "0 grup duplikat, kode unik",
-      "actual": "groups=0, codes=5/5",
-      "pass": true
-    },
-    {
-      "id": "no_overselling",
-      "description": "Jumlah tiket tidak melebihi kuota (tidak overselling)",
-      "expected": "tickets <= quota dan tickets_issued <= quota",
-      "actual": "tickets=5, issued=5, quota=5",
-      "pass": true
-    },
-    {
-      "id": "data_consistency",
-      "description": "Kolom tickets_issued konsisten dengan jumlah tiket nyata",
-      "expected": "tickets_issued == COUNT(tickets)",
-      "actual": "5 == 5",
-      "pass": true
-    },
-    {
-      "id": "winner_retry",
-      "description": "Pemenang yang mengklaim ulang ditolak sebagai duplikat",
-      "expected": "5 dari 5 ditolak TICKET_ALREADY_CLAIMED",
-      "actual": "5 dari 5",
-      "pass": true
-    },
-    {
-      "id": "loser_retry",
-      "description": "Peserta yang kalah mencoba lagi setelah kuota penuh tetap ditolak",
-      "expected": "409 QUOTA_EXHAUSTED",
-      "actual": "409 QUOTA_EXHAUSTED",
-      "pass": true
-    },
-    {
-      "id": "main_db_untouched",
-      "description": "Database utama tidak berubah sama sekali",
-      "expected": "snapshot identik",
-      "actual": "identik",
-      "pass": true
-    }
-  ],
-  "overall_pass": true
+    "criteria": [
+        {
+            "id": "total_requests",
+            "description": "Mengirim 100 permintaan klaim secara bersamaan",
+            "expected": "100",
+            "actual": 100,
+            "pass": true
+        },
+        {
+            "id": "true_concurrency",
+            "description": "Request benar-benar berjalan bersamaan (bukan serial)",
+            "expected": "max_in_flight tinggi",
+            "actual": 100,
+            "pass": true
+        },
+        {
+            "id": "max_5_success",
+            "description": "Maksimal 5 permintaan berhasil",
+            "expected": "5",
+            "actual": 5,
+            "pass": true
+        },
+        {
+            "id": "rejected_quota",
+            "description": "Sisa permintaan ditolak karena kuota habis",
+            "expected": "95",
+            "actual": 95,
+            "pass": true
+        },
+        {
+            "id": "no_unexpected",
+            "description": "Tidak ada respons error tak terduga (mis. 500)",
+            "expected": "0",
+            "actual": 0,
+            "pass": true
+        },
+        {
+            "id": "no_duplicate_tickets",
+            "description": "Tidak ada tiket ganda per Mahasiswa/event",
+            "expected": "0 grup duplikat, kode unik",
+            "actual": "groups=0, codes=5/5",
+            "pass": true
+        },
+        {
+            "id": "no_overselling",
+            "description": "Jumlah tiket tidak melebihi kuota (tidak overselling)",
+            "expected": "tickets <= quota dan tickets_issued <= quota",
+            "actual": "tickets=5, issued=5, quota=5",
+            "pass": true
+        },
+        {
+            "id": "data_consistency",
+            "description": "Kolom tickets_issued konsisten dengan jumlah tiket nyata",
+            "expected": "tickets_issued == COUNT(tickets)",
+            "actual": "5 == 5",
+            "pass": true
+        },
+        {
+            "id": "winner_retry",
+            "description": "Pemenang yang mengklaim ulang ditolak sebagai duplikat",
+            "expected": "5 dari 5 ditolak TICKET_ALREADY_CLAIMED",
+            "actual": "5 dari 5",
+            "pass": true
+        },
+        {
+            "id": "loser_retry",
+            "description": "Peserta yang kalah mencoba lagi setelah kuota penuh tetap ditolak",
+            "expected": "409 QUOTA_EXHAUSTED",
+            "actual": "409 QUOTA_EXHAUSTED",
+            "pass": true
+        },
+        {
+            "id": "isolated_test_database",
+            "description": "Pengujian memakai database uji terpisah, bukan database utama",
+            "expected": "campus_event_system_test != campus_event_system",
+            "actual": "campus_event_system_test != campus_event_system",
+            "pass": true
+        },
+        {
+            "id": "main_db_untouched",
+            "description": "Database utama tidak berubah sama sekali",
+            "expected": "snapshot identik",
+            "actual": "identik",
+            "pass": true
+        },
+        {
+            "id": "no_app_errors_logged",
+            "description": "Log error aplikasi uji bersih (tidak ada exception)",
+            "expected": "log kosong/tidak ada",
+            "actual": "tidak ada log",
+            "pass": true
+        }
+    ],
+    "overall_pass": true
 }
