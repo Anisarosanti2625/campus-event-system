@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs, cache, and sessions
+Storage/logs/*
+!Storage/logs/.gitkeep
+Storage/cache/*
+!Storage/cache/.gitkeep
+Storage/sessions/*
+!Storage/sessions/.gitkeep
+
+# Database backups (may contain personal data / password hashes)
+Storage/backups/*
+!Storage/backups/.gitkeep
+
+# Dependencies (if added later)
+vendor/
+node_modules/
+
+docs/testing/**/main-db-snapshot.json
+docs/testing/**/requests.csv
+
+# Local test data - do not publish
+docs/testing/task-6.9-concurrency/main-db-snapshot.json
+docs/testing/task-6.9-concurrency/requests.csv
+docs/testing/task-8-system/main-db-snapshot.json

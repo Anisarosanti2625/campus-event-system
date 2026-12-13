@@ -1,0 +1,20 @@
+{
+    "name": "campus-event-system/app",
+    "description": "Campus Event System - PHP Native MVC",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "chillerlan/php-qrcode": "^5.0",
+        "phpmailer/phpmailer": "^7.4"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.12"
+        },
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

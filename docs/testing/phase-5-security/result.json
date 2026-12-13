@@ -1,0 +1,539 @@
+{
+    "timestamp": "2026-12-13T05:47:58+00:00",
+    "base_url": "http://localhost:8080/campus-event-system-test/Public",
+    "database": "campus_event_system_test",
+    "total": 67,
+    "passed": 67,
+    "failed": 0,
+    "verdict": "LULUS",
+    "checks": [
+        {
+            "name": "Login Mahasiswa uji berhasil (setup)",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "GET /api/auth/csrf mengembalikan token 64 hex",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Login tanpa CSRF ditolak 403",
+            "pass": true,
+            "details": {
+                "status": 403,
+                "code": "CSRF_TOKEN_INVALID"
+            }
+        },
+        {
+            "name": "Login dengan CSRF salah ditolak 403",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Login password salah ditolak 401",
+            "pass": true,
+            "details": {
+                "status": 401,
+                "code": "INVALID_CREDENTIALS"
+            }
+        },
+        {
+            "name": "Login valid mengembalikan user dan role mahasiswa",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "nim": "20250001",
+                "role": "mahasiswa"
+            }
+        },
+        {
+            "name": "Respons login tidak membocorkan password_hash",
+            "pass": true,
+            "details": {
+                "raw_len": 313
+            }
+        },
+        {
+            "name": "Session ID diregenerasi saat login (cegah session fixation)",
+            "pass": true,
+            "details": {
+                "regenerated": true,
+                "before_length": 26,
+                "after_length": 26
+            }
+        },
+        {
+            "name": "Cookie sesi memiliki HttpOnly dan SameSite=Lax",
+            "pass": true,
+            "details": {
+                "httponly": true,
+                "samesite_lax": true
+            }
+        },
+        {
+            "name": "Cookie sesi dibatasi pada path aplikasi uji",
+            "pass": true,
+            "details": {
+                "path_scoped": true
+            }
+        },
+        {
+            "name": "Cookie Secure tidak dipaksa pada localhost HTTP",
+            "pass": true,
+            "details": {
+                "cookie_has_secure": false
+            }
+        },
+        {
+            "name": "HSTS tidak dikirim pada HTTP lokal",
+            "pass": true,
+            "details": {
+                "hsts": null
+            }
+        },
+        {
+            "name": "CSRF token lama tidak berlaku setelah login (rotasi)",
+            "pass": true,
+            "details": {
+                "status": 403,
+                "token_rotated": true
+            }
+        },
+        {
+            "name": "Session login tetap aktif setelah percobaan token lama",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Logout dengan token baru berhasil",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Setelah logout /api/auth/me menolak 401",
+            "pass": true,
+            "details": {
+                "status": 401
+            }
+        },
+        {
+            "name": "Login dibatasi setelah 10 percobaan gagal (rate limit/lockout)",
+            "pass": true,
+            "details": {
+                "statuses": [
+                    401,
+                    401,
+                    401,
+                    401,
+                    401,
+                    429
+                ],
+                "retry_after": "299"
+            }
+        },
+        {
+            "name": "API Mahasiswa menolak anonim 401",
+            "pass": true,
+            "details": {
+                "status": 401
+            }
+        },
+        {
+            "name": "API Panitia menolak anonim 401",
+            "pass": true,
+            "details": {
+                "status": 401
+            }
+        },
+        {
+            "name": "Mahasiswa ditolak 403 pada API Panitia",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Login Panitia demo berhasil",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Panitia ditolak 403 pada API Mahasiswa",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Mahasiswa ditolak 403 saat verifikasi tiket",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Halaman Mahasiswa mengarahkan anonim ke login",
+            "pass": true,
+            "details": {
+                "status": 302,
+                "location": "http://localhost:8080/campus-event-system-test/Public/login"
+            }
+        },
+        {
+            "name": "Mahasiswa diarahkan dari halaman Panitia ke dashboard Mahasiswa",
+            "pass": true,
+            "details": {
+                "status": 302,
+                "location": "http://localhost:8080/campus-event-system-test/Public/mahasiswa/dashboard"
+            }
+        },
+        {
+            "name": "Panitia diarahkan dari halaman Mahasiswa ke dashboard Panitia",
+            "pass": true,
+            "details": {
+                "status": 302,
+                "location": "http://localhost:8080/campus-event-system-test/Public/panitia/dashboard"
+            }
+        },
+        {
+            "name": "Panitia dapat membuat event kuota 2",
+            "pass": true,
+            "details": {
+                "status": 201,
+                "event_id": 34
+            }
+        },
+        {
+            "name": "Klaim tiket tanpa CSRF ditolak 403",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Mahasiswa 1 berhasil mengklaim tiket",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "code_prefix": "CES-2026",
+                "code_length": 21
+            }
+        },
+        {
+            "name": "QR tiket dibuat lokal sebagai SVG (tanpa layanan pihak ketiga)",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "content_type": "image/svg+xml; charset=UTF-8"
+            }
+        },
+        {
+            "name": "QR tiket milik Mahasiswa lain ditolak 404",
+            "pass": true,
+            "details": {
+                "status": 404
+            }
+        },
+        {
+            "name": "Klaim tiket ganda ditolak 409",
+            "pass": true,
+            "details": {
+                "status": 409,
+                "code": "TICKET_ALREADY_CLAIMED"
+            }
+        },
+        {
+            "name": "Mahasiswa 2 berhasil mengklaim tiket terakhir",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Klaim saat kuota habis ditolak 409 QUOTA_EXHAUSTED",
+            "pass": true,
+            "details": {
+                "status": 409,
+                "code": "QUOTA_EXHAUSTED"
+            }
+        },
+        {
+            "name": "Counter tickets_issued konsisten dengan kuota (2/2)",
+            "pass": true,
+            "details": {
+                "quota": 2,
+                "issued": 2
+            }
+        },
+        {
+            "name": "Klaim event tidak ada ditolak 404",
+            "pass": true,
+            "details": {
+                "status": 404
+            }
+        },
+        {
+            "name": "Klaim dengan event_id tidak valid ditolak 422",
+            "pass": true,
+            "details": {
+                "status": 422
+            }
+        },
+        {
+            "name": "Panitia tidak dapat mengklaim tiket Mahasiswa (403)",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Panitia kedua dapat login",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Verifikasi tiket tanpa CSRF ditolak 403",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Panitia pemilik event dapat memverifikasi tiket",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "code": "VALID"
+            }
+        },
+        {
+            "name": "Check-in tiket valid berhasil",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "ticket_status": "checked_in"
+            }
+        },
+        {
+            "name": "Check-in ganda ditolak 409 ALREADY_CHECKED_IN",
+            "pass": true,
+            "details": {
+                "status": 409,
+                "code": "ALREADY_CHECKED_IN"
+            }
+        },
+        {
+            "name": "Database menandai tiket checked_in dengan waktu check-in",
+            "pass": true,
+            "details": {
+                "row": {
+                    "status": "checked_in",
+                    "checked_in_at": "2026-12-13 13:47:56"
+                }
+            }
+        },
+        {
+            "name": "Verifikasi tiket pada event yang salah ditolak 409 WRONG_EVENT",
+            "pass": true,
+            "details": {
+                "status": 409,
+                "code": "WRONG_EVENT"
+            }
+        },
+        {
+            "name": "Panitia lain tidak dapat memverifikasi tiket event bukan miliknya (404)",
+            "pass": true,
+            "details": {
+                "status": 404,
+                "code": "EVENT_NOT_FOUND"
+            }
+        },
+        {
+            "name": "Panitia lain tidak dapat check-in event bukan miliknya (404)",
+            "pass": true,
+            "details": {
+                "status": 404,
+                "code": "EVENT_NOT_FOUND"
+            }
+        },
+        {
+            "name": "Mahasiswa tidak dapat melakukan check-in (403)",
+            "pass": true,
+            "details": {
+                "status": 403
+            }
+        },
+        {
+            "name": "Kode tiket dengan injeksi SQL ditolak sebagai tidak ditemukan (404)",
+            "pass": true,
+            "details": {
+                "status": 404,
+                "code": "NOT_FOUND"
+            }
+        },
+        {
+            "name": "Event dengan payload XSS dapat dibuat (setup)",
+            "pass": true,
+            "details": {
+                "status": 201
+            }
+        },
+        {
+            "name": "Halaman daftar event meng-escape payload script",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "escaped": true
+            }
+        },
+        {
+            "name": "Halaman beranda tidak memuat payload XSS mentah",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "Halaman panitia tidak memuat payload XSS mentah",
+            "pass": true,
+            "details": {
+                "status": 200
+            }
+        },
+        {
+            "name": "API event mengembalikan JSON (bukan HTML) untuk payload XSS",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "content_type": "application/json; charset=UTF-8"
+            }
+        },
+        {
+            "name": "Login dengan payload SQL injection ditolak 401 (tanpa bypass)",
+            "pass": true,
+            "details": {
+                "status": 401,
+                "code": "INVALID_CREDENTIALS"
+            }
+        },
+        {
+            "name": "Login dengan injeksi email tetap 401",
+            "pass": true,
+            "details": {
+                "status": 401
+            }
+        },
+        {
+            "name": "Lookup NIM dengan injeksi SQL ditolak generik tanpa data mahasiswa",
+            "pass": true,
+            "details": {
+                "status": 404,
+                "code": "STUDENT_NOT_FOUND"
+            }
+        },
+        {
+            "name": "ID event dengan injeksi path ditolak (400/404)",
+            "pass": true,
+            "details": {
+                "status": 400
+            }
+        },
+        {
+            "name": ".env diabaikan Git dan .env.example tetap disediakan sebagai contoh",
+            "pass": true,
+            "details": {
+                "env_ignored": true
+            }
+        },
+        {
+            "name": "File sensitif tidak dapat diakses langsung via web (log/backup/config/.env)",
+            "pass": true,
+            "details": {
+                "/Storage/backups/campus_event_system_before_phase1_20261212_160256.sql": 404,
+                "/Storage/logs/app.log": 404,
+                "/Config/database.php": 404,
+                "/.env": 403,
+                "/.env.example": 403
+            }
+        },
+        {
+            "name": ".gitignore mengabaikan Storage/backups (dump SQL berisi data)",
+            "pass": true,
+            "details": {
+                "has_storage_backups_rule": true
+            }
+        },
+        {
+            "name": "Debug dibaca dari environment dan tidak hardcoded true",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Kredensial database dibaca dari environment",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Cookie Secure dan HSTS dapat dikonfigurasi per environment",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Halaman tiket memakai QR lokal, bukan layanan eksternal",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Endpoint registrasi legacy dinonaktifkan (410)",
+            "pass": true,
+            "details": {
+                "activation_status": 410,
+                "register_status": 410
+            }
+        },
+        {
+            "name": "Database utama tidak berubah selama audit",
+            "pass": true,
+            "details": {
+                "before": {
+                    "users": 4,
+                    "students": 6,
+                    "registration_otps": 0,
+                    "events": 3,
+                    "tickets": 1,
+                    "student_activations": 3
+                },
+                "after": {
+                    "users": 4,
+                    "students": 6,
+                    "registration_otps": 0,
+                    "events": 3,
+                    "tickets": 1,
+                    "student_activations": 3
+                }
+            }
+        }
+    ],
+    "findings": [
+        {
+            "id": "F-00",
+            "title": "Tidak ada temuan pada cakupan otomatis",
+            "risk": "INFO",
+            "location": "-",
+            "recommendation": "-"
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+FASE 4 - UI/JS Registrasi OTP
+Total: 58 | Lulus: 58 | Gagal: 0
+Verdict: LULUS
+
+PASS - Halaman registrasi memuat 5 tahap dan stepper :: {"stepCount":5,"stageCount":5}
+PASS - Tahap awal menampilkan input NIM :: {"stage":"1"}
+PASS - UI lama kode aktivasi tidak ditemukan :: {"activationText":false,"activationInput":false,"oldButton":false}
+PASS - Tidak ada input nama/email manual :: {"name":false,"email":false,"nim":true,"password":true,"otp":true}
+PASS - Validasi NIM kosong ditampilkan :: {"message":"NIM wajib diisi."}
+PASS - NIM tidak ditemukan menampilkan pesan :: {"message":"NIM tidak ditemukan atau tidak aktif."}
+PASS - Tombol lookup menampilkan status loading :: {"disabled":true,"label":"Memproses..."}
+PASS - Lookup NIM menampilkan identitas dari server :: {"name":"Mahasiswa Demo","nim":"20240001","email":"m*******a@campus.test","stage":"2"}
+PASS - Email pada identitas tersamarkan :: {"email_masked":"m*******a@campus.test"}
+PASS - Tahap password tampil setelah identitas
+PASS - Konfirmasi password tidak cocok ditolak :: {"message":"Konfirmasi password tidak cocok."}
+PASS - Permintaan OTP berpindah ke tahap verifikasi
+PASS - Email tersamarkan ditampilkan pada tahap OTP :: {"email_masked":"m*******a@campus.test"}
+PASS - Countdown resend dimulai sekitar 60 detik dan tombol nonaktif :: {"label":"Kirim ulang dalam 60 dtk"}
+PASS - Email OTP diterima Mailpit dengan 6 digit
+PASS - OTP salah menampilkan sisa percobaan :: {"message":"Kode OTP salah. Sisa percobaan: 4."}
+PASS - Resend saat cooldown tidak mengirim email tambahan :: {"count":1}
+PASS - Tombol resend aktif setelah countdown selesai :: {"label":"Kirim ulang kode OTP"}
+PASS - Resend mengirim OTP baru dan memulai countdown lagi :: {"label":"Kirim ulang dalam 60 dtk"}
+PASS - Email OTP hasil resend diterima Mailpit
+PASS - Verifikasi OTP berhasil menampilkan tahap selesai :: {"nim":"20240001","login_href":"http://localhost:8080/campus-event-system-test/Public/login"}
+PASS - Halaman sukses hanya menampilkan email tersamarkan :: {"email_masked":"m*******a@campus.test"}
+PASS - Akun mahasiswa baru dibuat dari data students :: {"account":{"nim":"20240001","name":"Mahasiswa Demo","role":"mahasiswa","email_masked":"m********@campus.test"}}
+PASS - Login mahasiswa baru berhasil :: {"path":"/campus-event-system-test/Public/mahasiswa/dashboard","hasLogin":false,"nameVisible":true}
+PASS - Halaman event mahasiswa tetap dapat diakses :: {"path":"/campus-event-system-test/Public/mahasiswa/events"}
+PASS - Halaman tiket mahasiswa tetap dapat diakses :: {"path":"/campus-event-system-test/Public/mahasiswa/tickets"}
+PASS - Tampilan mobile tidak memiliki overflow horizontal :: {"viewport":"390x844"}
+PASS - NIM sudah terdaftar menampilkan pesan dan tautan login :: {"message":"NIM atau email sudah terdaftar. Silakan login.","login_href":"http://localhost:8080/campus-event-system-test/Public/login"}
+PASS - Identitas mahasiswa tampil pada mobile :: {"nim":"20240002","name":"Budi Santoso","email_masked":"b**********o@campus.test"}
+PASS - Tahap identitas mobile tidak overflow
+PASS - Tahap password tampil pada mobile
+PASS - Tahap OTP tampil dan responsif pada mobile :: {"email_masked":"b**********o@campus.test","label":"Kirim ulang dalam 60 dtk"}
+PASS - Email OTP mobile diterima Mailpit
+PASS - OTP kedaluwarsa menampilkan pesan :: {"message":"Kode OTP sudah kedaluwarsa. Silakan kirim ulang kode OTP."}
+PASS - Resend setelah kedaluwarsa mengirim OTP baru
+PASS - Registrasi mobile berhasil :: {"nim":"20240002"}
+PASS - Tidak ada email lengkap/OTP pada DOM halaman sukses mobile :: {"email_masked":"b**********o@campus.test"}
+PASS - Akun mahasiswa kedua dibuat dari data students :: {"account":{"nim":"20240002","name":"Budi Santoso","role":"mahasiswa","email_masked":"b***********@campus.test"}}
+PASS - Login mahasiswa baru pada mobile berhasil
+PASS - Login Panitia tetap berhasil :: {"path":"/campus-event-system-test/Public/panitia/dashboard","hasLogin":false,"nameVisible":true}
+PASS - Halaman event Panitia tetap dapat diakses :: {"path":"/campus-event-system-test/Public/panitia/events"}
+PASS - Aplikasi utama tetap menyajikan UI registrasi baru :: {"status":200,"bytes":11058}
+PASS - Halaman login aplikasi utama tetap tersedia :: {"status":200}
+PASS - Halaman utama aplikasi utama tetap tersedia :: {"status":200}
+PASS - UI memanggil endpoint lookup NIM :: {"count":4}
+PASS - UI menangani lookup NIM tidak ditemukan (404)
+PASS - UI menangani NIM sudah terdaftar (409)
+PASS - UI memanggil endpoint request-otp
+PASS - UI memanggil endpoint resend-otp
+PASS - UI menerima OTP salah (422 OTP_INVALID)
+PASS - UI menerima OTP kedaluwarsa (422 OTP_EXPIRED)
+PASS - UI menerima verifikasi berhasil (201)
+PASS - Respons lookup berisi identitas server dan email tersamarkan :: {"nim":"20240001","name":"Mahasiswa Demo","email_masked":"m*******a@campus.test"}
+PASS - Verifikasi 201 mengembalikan redirect ke /login tanpa data sensitif :: {"count":2}
+PASS - Database utama tidak berubah :: {"before":{"users":4,"students":6,"registration_otps":0,"events":3,"tickets":1,"student_activations":3},"after":{"users":4,"students":6,"registration_otps":0,"events":3,"tickets":1,"student_activations":3}}
+PASS - Tepat dua akun baru dibuat pada database uji :: {"accounts":[{"nim":"20240001","name":"Mahasiswa Demo","role":"mahasiswa","email_masked":"m********@campus.test"},{"nim":"20240002","name":"Budi Santoso","role":"mahasiswa","email_masked":"b***********@campus.test"}]}
+PASS - OTP yang dipakai sudah consumed :: {"otp_rows":[{"nim":"20240001","consumed":true},{"nim":"20240002","consumed":true}]}
+PASS - NIM yang tidak diregistrasi tidak memiliki akun :: {"count":"0"}

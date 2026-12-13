@@ -1,0 +1,12 @@
+﻿{
+    "total":  1,
+    "messages":  [
+                     {
+                         "ID":  "4v7YInGeAKxXaMLN9B5RAX",
+                         "Subject":  "[CampusEvent] Uji Email - 2026-12-12 15:25:54",
+                         "From":  "no-reply@campus.test",
+                         "To":  "otp-test@campus.test",
+                         "Created":  "2026-12-12T16:25:54.861+08:00"
+                     }
+                 ]
+}

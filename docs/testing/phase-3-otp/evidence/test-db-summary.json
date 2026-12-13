@@ -1,0 +1,54 @@
+{
+    "timestamp": "2026-12-13T05:37:38+00:00",
+    "database": "campus_event_system_test",
+    "counts": {
+        "users": 9,
+        "students": 23,
+        "registration_otps": 8,
+        "events": 3,
+        "tickets": 1,
+        "student_activations": 3
+    },
+    "created_test_accounts": [
+        {
+            "nim": "20249901",
+            "name": "Attempt Limit",
+            "email": "attempt@test.local",
+            "role": "mahasiswa",
+            "has_password_hash": 1,
+            "password_hash_is_not_bcrypt": 0
+        },
+        {
+            "nim": "20249903",
+            "name": "Resend Test",
+            "email": "resend@test.local",
+            "role": "mahasiswa",
+            "has_password_hash": 1,
+            "password_hash_is_not_bcrypt": 0
+        },
+        {
+            "nim": "20249906",
+            "name": "Concurrent Test",
+            "email": "concurrent@test.local",
+            "role": "mahasiswa",
+            "has_password_hash": 1,
+            "password_hash_is_not_bcrypt": 0
+        },
+        {
+            "nim": "20249914",
+            "name": "Success Test",
+            "email": "success@test.local",
+            "role": "mahasiswa",
+            "has_password_hash": 1,
+            "password_hash_is_not_bcrypt": 0
+        },
+        {
+            "nim": "20249915",
+            "name": "Token Binding",
+            "email": "tokenbind@test.local",
+            "role": "mahasiswa",
+            "has_password_hash": 1,
+            "password_hash_is_not_bcrypt": 0
+        }
+    ]
+}

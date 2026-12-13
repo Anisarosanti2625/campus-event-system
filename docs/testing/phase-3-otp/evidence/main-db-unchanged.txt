@@ -1,0 +1,33 @@
+Bukti: Database Utama Tidak Berubah (Fase 3 - Registrasi OTP)
+================================================================
+Tanggal pencatatan : 2026-12-13
+Database utama     : campus_event_system
+Database uji       : campus_event_system_test (terpisah, dihapus setelah bukti)
+
+Seluruh pengujian Fase 3 dijalankan pada database uji terpisah dan salinan
+aplikasi di C:\xampp\htdocs\campus-event-system-test. Tidak ada perubahan
+skema maupun data pada database utama.
+
+Hasil query setelah pengujian:
+
+tabel                  jumlah
+---------------------  ------
+users                  4
+students               6
+registration_otps      0
+events                 3
+tickets                1
+student_activations    3
+
+Aktivasi legacy terpakai: 0 dari 3 (used_at IS NOT NULL).
+
+Kesimpulan:
+- Tidak ada akun Mahasiswa baru pada database utama (users tetap 4).
+- students tetap 6 baris hasil backfill Fase 1.
+- registration_otps tetap kosong (0 baris) pada database utama.
+- Tabel events, tickets, dan student_activations tidak berubah.
+- Halaman utama /login tetap dapat diakses (HTTP 200) setelah pengujian.
+
+Catatan: alur registrasi aktif adalah NIM + OTP email. Endpoint registrasi
+legacy (/api/auth/activation, /api/auth/register) dinonaktifkan secara default
+(410 LEGACY_REGISTRATION_DISABLED) dan hanya diuji pada salinan aplikasi uji.

@@ -1,0 +1,40 @@
+{
+  "database": "campus_event_system_test",
+  "students": {
+    "total": 23,
+    "unchanged": false
+  },
+  "accounts_created": [
+    {
+      "nim": "20240001",
+      "name": "Mahasiswa Demo",
+      "email_masked": "m********@campus.test",
+      "role": "mahasiswa"
+    },
+    {
+      "nim": "20240002",
+      "name": "Budi Santoso",
+      "email_masked": "b***********@campus.test",
+      "role": "mahasiswa"
+    }
+  ],
+  "registration_otps": 10,
+  "otp_consumed": [
+    {
+      "nim": "20240001",
+      "consumed": true
+    },
+    {
+      "nim": "20240002",
+      "consumed": true
+    }
+  ],
+  "untouched_counts": {
+    "users": 11,
+    "students": 23,
+    "registration_otps": 10,
+    "events": 3,
+    "tickets": 1,
+    "student_activations": 3
+  }
+}

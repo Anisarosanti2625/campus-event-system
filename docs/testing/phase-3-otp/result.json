@@ -1,0 +1,409 @@
+{
+    "timestamp": "2026-12-13T05:37:16+00:00",
+    "base_url": "http://localhost:8080/campus-event-system-test/Public",
+    "database": "campus_event_system_test",
+    "total": 71,
+    "passed": 71,
+    "failed": 0,
+    "verdict": "LULUS",
+    "otp_values_collected": 9,
+    "checks": [
+        {
+            "name": "POST tanpa CSRF ditolak 403",
+            "pass": true,
+            "details": {
+                "status": 403,
+                "code": "CSRF_TOKEN_INVALID"
+            }
+        },
+        {
+            "name": "POST dengan CSRF salah ditolak 403",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "GET /api/auth/csrf mengembalikan token",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM valid mengembalikan identitas server",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "student": {
+                    "nim": "20240001",
+                    "name": "Mahasiswa Demo",
+                    "email_masked": "m*******a@campus.test"
+                }
+            }
+        },
+        {
+            "name": "Lookup tidak membocorkan email plaintext",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM tidak ditemukan ditolak generik",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM tidak aktif ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM sudah terdaftar diarahkan login",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup email yang sudah dipakai akun ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM kosong ditolak 422",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Password kurang dari 8 karakter ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Validasi password tidak membuat baris OTP",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Konfirmasi password tidak cocok ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Validasi konfirmasi tidak mengirim email",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Permintaan OTP valid berhasil",
+            "pass": true,
+            "details": {
+                "status": 200,
+                "data": {
+                    "email_masked": "s*****s@test.local",
+                    "expires_in": 600,
+                    "resend_after": 60
+                }
+            }
+        },
+        {
+            "name": "Respons OTP tidak memuat OTP/password/email plaintext",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Permintaan OTP tidak membuat akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Baris OTP tersimpan dengan hash dan status pending",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Masa berlaku OTP 10 menit (UTC-safe)",
+            "pass": true,
+            "details": {
+                "delta": 600
+            }
+        },
+        {
+            "name": "Email OTP diterima Mailpit dengan 6 digit",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP tersimpan sebagai hash yang valid",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP tidak muncul pada respons API",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi OTP benar membuat akun dan mengarahkan login",
+            "pass": true,
+            "details": {
+                "status": 201,
+                "user": {
+                    "id": 357,
+                    "nim": "20249914",
+                    "name": "Success Test",
+                    "email": "success@test.local",
+                    "role": "mahasiswa",
+                    "created_at": "2026-12-13 13:37:03",
+                    "updated_at": "2026-12-13 13:37:03"
+                }
+            }
+        },
+        {
+            "name": "Respons verifikasi tidak membocorkan password_hash",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Akun memakai nama/email dari students dan password ter-hash",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP ditandai sudah digunakan setelah verifikasi",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi tidak melakukan auto-login",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Akun hasil registrasi dapat login dengan password",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Lookup NIM yang sudah terdaftar setelah registrasi ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Permintaan OTP ulang untuk NIM terdaftar ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Registrasi ganda tidak menambah akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi dari browser lain ditolak (verify token binding)",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Binding token gagal tidak membuat akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi dari browser asal berhasil",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP tidak dapat dipakai ulang setelah akun dibuat",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Pemakaian ulang OTP tidak membuat akun kedua",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP kedaluwarsa ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Percobaan OTP kedaluwarsa tidak membuat akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Empat OTP salah pertama ditolak dengan sisa percobaan benar",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Percobaan kelima salah mengunci verifikasi",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP benar tetap ditolak setelah batas percobaan",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Batas percobaan tidak membuat akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Jumlah percobaan tersimpan = 5",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Resend setelah terkunci mereset percobaan",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP baru setelah resend dapat diverifikasi",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi setelah resend membuat tepat satu akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Resend dalam cooldown 60 detik ditolak",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Cooldown tidak mengganti OTP atau menambah hitungan kirim",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Cooldown tidak mengirim email baru",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Resend setelah cooldown berhasil dan mengganti OTP",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP lama tidak valid setelah resend",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "OTP baru setelah resend valid",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Batas kirim OTP per jam menolak resend",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Batas kirim OTP per jam menolak permintaan OTP baru",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Batas kirim per jam tidak mengirim email tambahan",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Kegagalan email ditolak dengan pesan generik 502",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Kegagalan email tidak menyisakan baris OTP",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Kegagalan email tidak membuat akun",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Kegagalan email tidak mengirim pesan",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Setelah konfigurasi email dipulihkan, OTP terkirim",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Sesi menyimpan verify token untuk request OTP",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Dua verifikasi bersamaan hanya membuat satu akun",
+            "pass": true,
+            "details": {
+                "statuses": [
+                    "consumed",
+                    "created"
+                ],
+                "stderrA": "",
+                "stderrB": ""
+            }
+        },
+        {
+            "name": "Verifikasi ulang setelah konkurensi tidak membuat akun kedua",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Format OTP bukan 6 digit ditolak 422",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Verifikasi tanpa sesi permintaan OTP ditolak 403",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Resend tanpa sesi permintaan OTP ditolak 403",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Rate limit lookup per IP berlaku setelah batas",
+            "pass": true,
+            "details": {
+                "status": 429,
+                "code": "RATE_LIMITED"
+            }
+        },
+        {
+            "name": "Tidak ada nilai OTP pada seluruh respons API",
+            "pass": true,
+            "details": {
+                "leaks": []
+            }
+        },
+        {
+            "name": "Tidak ada OTP plaintext pada log aplikasi",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "Tidak ada password plaintext pada log aplikasi",
+            "pass": true,
+            "details": []
+        },
+        {
+            "name": "File .env uji mengarah ke database uji",
+            "pass": true,
+            "details": []
+        }
+    ]
+}

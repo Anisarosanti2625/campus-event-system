@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /campus-event-system/Public/
+
+    # Serve existing files/directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route all other requests to the front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+Options -Indexes
+DirectoryIndex index.php

@@ -1,0 +1,21 @@
+# Campus Event System - root rewrite
+# Route all requests to Public/ while keeping direct Public/ requests intact.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /campus-event-system/
+
+    # If request is already inside Public/, do not rewrite again.
+    # Also covers the exact /Public directory request.
+    RewriteRule ^Public(?:/|$) - [L,NC]
+
+    # Forward everything else to Public/ front controller.
+    RewriteRule ^(.*)$ Public/$1 [L]
+</IfModule>
+
+# Jangan tampilkan daftar direktori.
+Options -Indexes
+
+# Tolak akses langsung ke file tersembunyi seperti .env dan .git.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

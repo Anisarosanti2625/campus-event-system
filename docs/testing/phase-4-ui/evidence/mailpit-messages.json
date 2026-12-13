@@ -1,0 +1,29 @@
+{
+  "count": 4,
+  "messages": [
+    {
+      "id": "17ENIbtNllUhExlcBS6cvj",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "m********@campus.test",
+      "created": "2026-12-13T13:44:55.591+08:00"
+    },
+    {
+      "id": "5AnxaMF9THhBxKoqY4eGSt",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "m********@campus.test",
+      "created": "2026-12-13T13:45:57.497+08:00"
+    },
+    {
+      "id": "36wtTU6dNkMO1NszCtKM31",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "b***********@campus.test",
+      "created": "2026-12-13T13:46:21.053+08:00"
+    },
+    {
+      "id": "5k42UqJNVfsPqhBMznV4vE",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "b***********@campus.test",
+      "created": "2026-12-13T13:47:21.794+08:00"
+    }
+  ]
+}

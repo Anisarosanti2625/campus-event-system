@@ -1,0 +1,830 @@
+{
+  "phase": "FASE 4 - UI/JS Registrasi OTP",
+  "date": "2026-12-13T05:47:39.533Z",
+  "environment": {
+    "app": "C:\\xampp\\htdocs\\campus-event-system-test",
+    "base_url": "http://localhost:8080/campus-event-system-test/Public",
+    "database": "campus_event_system_test",
+    "main_database": "campus_event_system",
+    "browser": "Google Chrome headless (CDP)",
+    "mailpit": "http://127.0.0.1:8025",
+    "desktop_viewport": "1440x900",
+    "mobile_viewport": "390x844 (DPR 2)"
+  },
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "overall_pass": true
+  },
+  "checks": [
+    {
+      "name": "Halaman registrasi memuat 5 tahap dan stepper",
+      "pass": true,
+      "details": {
+        "stepCount": 5,
+        "stageCount": 5
+      }
+    },
+    {
+      "name": "Tahap awal menampilkan input NIM",
+      "pass": true,
+      "details": {
+        "stage": "1"
+      }
+    },
+    {
+      "name": "UI lama kode aktivasi tidak ditemukan",
+      "pass": true,
+      "details": {
+        "activationText": false,
+        "activationInput": false,
+        "oldButton": false
+      }
+    },
+    {
+      "name": "Tidak ada input nama/email manual",
+      "pass": true,
+      "details": {
+        "name": false,
+        "email": false,
+        "nim": true,
+        "password": true,
+        "otp": true
+      }
+    },
+    {
+      "name": "Validasi NIM kosong ditampilkan",
+      "pass": true,
+      "details": {
+        "message": "NIM wajib diisi."
+      }
+    },
+    {
+      "name": "NIM tidak ditemukan menampilkan pesan",
+      "pass": true,
+      "details": {
+        "message": "NIM tidak ditemukan atau tidak aktif."
+      }
+    },
+    {
+      "name": "Tombol lookup menampilkan status loading",
+      "pass": true,
+      "details": {
+        "disabled": true,
+        "label": "Memproses..."
+      }
+    },
+    {
+      "name": "Lookup NIM menampilkan identitas dari server",
+      "pass": true,
+      "details": {
+        "name": "Mahasiswa Demo",
+        "nim": "20240001",
+        "email": "m*******a@campus.test",
+        "stage": "2"
+      }
+    },
+    {
+      "name": "Email pada identitas tersamarkan",
+      "pass": true,
+      "details": {
+        "email_masked": "m*******a@campus.test"
+      }
+    },
+    {
+      "name": "Tahap password tampil setelah identitas",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Konfirmasi password tidak cocok ditolak",
+      "pass": true,
+      "details": {
+        "message": "Konfirmasi password tidak cocok."
+      }
+    },
+    {
+      "name": "Permintaan OTP berpindah ke tahap verifikasi",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Email tersamarkan ditampilkan pada tahap OTP",
+      "pass": true,
+      "details": {
+        "email_masked": "m*******a@campus.test"
+      }
+    },
+    {
+      "name": "Countdown resend dimulai sekitar 60 detik dan tombol nonaktif",
+      "pass": true,
+      "details": {
+        "label": "Kirim ulang dalam 60 dtk"
+      }
+    },
+    {
+      "name": "Email OTP diterima Mailpit dengan 6 digit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "OTP salah menampilkan sisa percobaan",
+      "pass": true,
+      "details": {
+        "message": "Kode OTP salah. Sisa percobaan: 4."
+      }
+    },
+    {
+      "name": "Resend saat cooldown tidak mengirim email tambahan",
+      "pass": true,
+      "details": {
+        "count": 1
+      }
+    },
+    {
+      "name": "Tombol resend aktif setelah countdown selesai",
+      "pass": true,
+      "details": {
+        "label": "Kirim ulang kode OTP"
+      }
+    },
+    {
+      "name": "Resend mengirim OTP baru dan memulai countdown lagi",
+      "pass": true,
+      "details": {
+        "label": "Kirim ulang dalam 60 dtk"
+      }
+    },
+    {
+      "name": "Email OTP hasil resend diterima Mailpit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Verifikasi OTP berhasil menampilkan tahap selesai",
+      "pass": true,
+      "details": {
+        "nim": "20240001",
+        "login_href": "http://localhost:8080/campus-event-system-test/Public/login"
+      }
+    },
+    {
+      "name": "Halaman sukses hanya menampilkan email tersamarkan",
+      "pass": true,
+      "details": {
+        "email_masked": "m*******a@campus.test"
+      }
+    },
+    {
+      "name": "Akun mahasiswa baru dibuat dari data students",
+      "pass": true,
+      "details": {
+        "account": {
+          "nim": "20240001",
+          "name": "Mahasiswa Demo",
+          "role": "mahasiswa",
+          "email_masked": "m********@campus.test"
+        }
+      }
+    },
+    {
+      "name": "Login mahasiswa baru berhasil",
+      "pass": true,
+      "details": {
+        "path": "/campus-event-system-test/Public/mahasiswa/dashboard",
+        "hasLogin": false,
+        "nameVisible": true
+      }
+    },
+    {
+      "name": "Halaman event mahasiswa tetap dapat diakses",
+      "pass": true,
+      "details": {
+        "path": "/campus-event-system-test/Public/mahasiswa/events"
+      }
+    },
+    {
+      "name": "Halaman tiket mahasiswa tetap dapat diakses",
+      "pass": true,
+      "details": {
+        "path": "/campus-event-system-test/Public/mahasiswa/tickets"
+      }
+    },
+    {
+      "name": "Tampilan mobile tidak memiliki overflow horizontal",
+      "pass": true,
+      "details": {
+        "viewport": "390x844"
+      }
+    },
+    {
+      "name": "NIM sudah terdaftar menampilkan pesan dan tautan login",
+      "pass": true,
+      "details": {
+        "message": "NIM atau email sudah terdaftar. Silakan login.",
+        "login_href": "http://localhost:8080/campus-event-system-test/Public/login"
+      }
+    },
+    {
+      "name": "Identitas mahasiswa tampil pada mobile",
+      "pass": true,
+      "details": {
+        "nim": "20240002",
+        "name": "Budi Santoso",
+        "email_masked": "b**********o@campus.test"
+      }
+    },
+    {
+      "name": "Tahap identitas mobile tidak overflow",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Tahap password tampil pada mobile",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Tahap OTP tampil dan responsif pada mobile",
+      "pass": true,
+      "details": {
+        "email_masked": "b**********o@campus.test",
+        "label": "Kirim ulang dalam 60 dtk"
+      }
+    },
+    {
+      "name": "Email OTP mobile diterima Mailpit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "OTP kedaluwarsa menampilkan pesan",
+      "pass": true,
+      "details": {
+        "message": "Kode OTP sudah kedaluwarsa. Silakan kirim ulang kode OTP."
+      }
+    },
+    {
+      "name": "Resend setelah kedaluwarsa mengirim OTP baru",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Registrasi mobile berhasil",
+      "pass": true,
+      "details": {
+        "nim": "20240002"
+      }
+    },
+    {
+      "name": "Tidak ada email lengkap/OTP pada DOM halaman sukses mobile",
+      "pass": true,
+      "details": {
+        "email_masked": "b**********o@campus.test"
+      }
+    },
+    {
+      "name": "Akun mahasiswa kedua dibuat dari data students",
+      "pass": true,
+      "details": {
+        "account": {
+          "nim": "20240002",
+          "name": "Budi Santoso",
+          "role": "mahasiswa",
+          "email_masked": "b***********@campus.test"
+        }
+      }
+    },
+    {
+      "name": "Login mahasiswa baru pada mobile berhasil",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Login Panitia tetap berhasil",
+      "pass": true,
+      "details": {
+        "path": "/campus-event-system-test/Public/panitia/dashboard",
+        "hasLogin": false,
+        "nameVisible": true
+      }
+    },
+    {
+      "name": "Halaman event Panitia tetap dapat diakses",
+      "pass": true,
+      "details": {
+        "path": "/campus-event-system-test/Public/panitia/events"
+      }
+    },
+    {
+      "name": "Aplikasi utama tetap menyajikan UI registrasi baru",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "bytes": 11058
+      }
+    },
+    {
+      "name": "Halaman login aplikasi utama tetap tersedia",
+      "pass": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Halaman utama aplikasi utama tetap tersedia",
+      "pass": true,
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "UI memanggil endpoint lookup NIM",
+      "pass": true,
+      "details": {
+        "count": 4
+      }
+    },
+    {
+      "name": "UI menangani lookup NIM tidak ditemukan (404)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI menangani NIM sudah terdaftar (409)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI memanggil endpoint request-otp",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI memanggil endpoint resend-otp",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI menerima OTP salah (422 OTP_INVALID)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI menerima OTP kedaluwarsa (422 OTP_EXPIRED)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "UI menerima verifikasi berhasil (201)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Respons lookup berisi identitas server dan email tersamarkan",
+      "pass": true,
+      "details": {
+        "nim": "20240001",
+        "name": "Mahasiswa Demo",
+        "email_masked": "m*******a@campus.test"
+      }
+    },
+    {
+      "name": "Verifikasi 201 mengembalikan redirect ke /login tanpa data sensitif",
+      "pass": true,
+      "details": {
+        "count": 2
+      }
+    },
+    {
+      "name": "Database utama tidak berubah",
+      "pass": true,
+      "details": {
+        "before": {
+          "users": 4,
+          "students": 6,
+          "registration_otps": 0,
+          "events": 3,
+          "tickets": 1,
+          "student_activations": 3
+        },
+        "after": {
+          "users": 4,
+          "students": 6,
+          "registration_otps": 0,
+          "events": 3,
+          "tickets": 1,
+          "student_activations": 3
+        }
+      }
+    },
+    {
+      "name": "Tepat dua akun baru dibuat pada database uji",
+      "pass": true,
+      "details": {
+        "accounts": [
+          {
+            "nim": "20240001",
+            "name": "Mahasiswa Demo",
+            "role": "mahasiswa",
+            "email_masked": "m********@campus.test"
+          },
+          {
+            "nim": "20240002",
+            "name": "Budi Santoso",
+            "role": "mahasiswa",
+            "email_masked": "b***********@campus.test"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OTP yang dipakai sudah consumed",
+      "pass": true,
+      "details": {
+        "otp_rows": [
+          {
+            "nim": "20240001",
+            "consumed": true
+          },
+          {
+            "nim": "20240002",
+            "consumed": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "NIM yang tidak diregistrasi tidak memiliki akun",
+      "pass": true,
+      "details": {
+        "count": "0"
+      }
+    }
+  ],
+  "api_calls": [
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/lookup",
+      "method": "POST",
+      "started_at": "2026-12-13T05:44:40.900Z",
+      "duration_ms": null,
+      "status": 404,
+      "response": {
+        "success": false,
+        "code": "STUDENT_NOT_FOUND",
+        "message": "NIM tidak ditemukan atau tidak aktif."
+      }
+    },
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/lookup",
+      "method": "POST",
+      "started_at": "2026-12-13T05:44:43.128Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "NIM ditemukan. Silakan buat password untuk melanjutkan.",
+        "data_keys": [
+          "student"
+        ],
+        "student": {
+          "nim": "20240001",
+          "name": "Mahasiswa Demo",
+          "email_masked": "m*******a@campus.test"
+        }
+      }
+    },
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/request-otp",
+      "method": "POST",
+      "started_at": "2026-12-13T05:44:50.892Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Kode OTP telah dikirim ke email terdaftar.",
+        "data_keys": [
+          "email_masked",
+          "expires_in",
+          "resend_after"
+        ],
+        "email_masked": "m*******a@campus.test",
+        "expires_in": 600,
+        "resend_after": 60
+      }
+    },
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/verify",
+      "method": "POST",
+      "started_at": "2026-12-13T05:44:57.386Z",
+      "duration_ms": null,
+      "status": 422,
+      "response": {
+        "success": false,
+        "code": "OTP_INVALID",
+        "message": "Kode OTP salah.",
+        "data_keys": [
+          "remaining_attempts"
+        ],
+        "remaining_attempts": 4
+      }
+    },
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/resend-otp",
+      "method": "POST",
+      "started_at": "2026-12-13T05:45:56.638Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Kode OTP baru telah dikirim ke email terdaftar.",
+        "data_keys": [
+          "email_masked",
+          "expires_in",
+          "resend_after"
+        ],
+        "email_masked": "m*******a@campus.test",
+        "expires_in": 600,
+        "resend_after": 60
+      }
+    },
+    {
+      "scenario": "desktop",
+      "endpoint": "/api/auth/registration/verify",
+      "method": "POST",
+      "started_at": "2026-12-13T05:45:58.788Z",
+      "duration_ms": null,
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Registrasi berhasil. Silakan login.",
+        "data_keys": [
+          "user",
+          "redirect"
+        ],
+        "redirect": "http://localhost:8080/campus-event-system-test/Public/login",
+        "user": {
+          "nim": "20240001",
+          "role": "mahasiswa"
+        }
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/lookup",
+      "method": "POST",
+      "started_at": "2026-12-13T05:46:11.368Z",
+      "duration_ms": null,
+      "status": 409,
+      "response": {
+        "success": false,
+        "code": "ACCOUNT_EXISTS",
+        "message": "NIM atau email sudah terdaftar. Silakan login."
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/lookup",
+      "method": "POST",
+      "started_at": "2026-12-13T05:46:13.820Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "NIM ditemukan. Silakan buat password untuk melanjutkan.",
+        "data_keys": [
+          "student"
+        ],
+        "student": {
+          "nim": "20240002",
+          "name": "Budi Santoso",
+          "email_masked": "b**********o@campus.test"
+        }
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/request-otp",
+      "method": "POST",
+      "started_at": "2026-12-13T05:46:20.247Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Kode OTP telah dikirim ke email terdaftar.",
+        "data_keys": [
+          "email_masked",
+          "expires_in",
+          "resend_after"
+        ],
+        "email_masked": "b**********o@campus.test",
+        "expires_in": 600,
+        "resend_after": 60
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/verify",
+      "method": "POST",
+      "started_at": "2026-12-13T05:46:24.397Z",
+      "duration_ms": null,
+      "status": 422,
+      "response": {
+        "success": false,
+        "code": "OTP_EXPIRED",
+        "message": "Kode OTP sudah kedaluwarsa. Silakan minta kode OTP baru."
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/resend-otp",
+      "method": "POST",
+      "started_at": "2026-12-13T05:47:21.335Z",
+      "duration_ms": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Kode OTP baru telah dikirim ke email terdaftar.",
+        "data_keys": [
+          "email_masked",
+          "expires_in",
+          "resend_after"
+        ],
+        "email_masked": "b**********o@campus.test",
+        "expires_in": 600,
+        "resend_after": 60
+      }
+    },
+    {
+      "scenario": "mobile",
+      "endpoint": "/api/auth/registration/verify",
+      "method": "POST",
+      "started_at": "2026-12-13T05:47:21.883Z",
+      "duration_ms": null,
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Registrasi berhasil. Silakan login.",
+        "data_keys": [
+          "user",
+          "redirect"
+        ],
+        "redirect": "http://localhost:8080/campus-event-system-test/Public/login",
+        "user": {
+          "nim": "20240002",
+          "role": "mahasiswa"
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-desktop-stage-nim.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/02-desktop-empty-nim.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/03-desktop-unknown-nim.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/04-desktop-loading-lookup.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/05-desktop-identity.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/06-desktop-password-mismatch.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/07-desktop-otp-countdown.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/08-desktop-wrong-otp.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/09-desktop-resend-enabled.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/10-desktop-resend-sent.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/11-desktop-success.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/12-desktop-login-dashboard.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/13-desktop-mahasiswa-events.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/20-mobile-stage-nim.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/21-mobile-account-exists.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/22-mobile-identity.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/23-mobile-password.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/24-mobile-otp-countdown.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/25-mobile-otp-expired.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/26-mobile-success.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "screenshots/27-mobile-login-dashboard.png",
+      "width": 390,
+      "height": 1668
+    },
+    {
+      "file": "screenshots/28-desktop-panitia-dashboard.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "screenshots/29-desktop-panitia-events.png",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "mailpit_messages": [
+    {
+      "id": "17ENIbtNllUhExlcBS6cvj",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "m********@campus.test",
+      "created": "2026-12-13T13:44:55.591+08:00"
+    },
+    {
+      "id": "5AnxaMF9THhBxKoqY4eGSt",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "m********@campus.test",
+      "created": "2026-12-13T13:45:57.497+08:00"
+    },
+    {
+      "id": "36wtTU6dNkMO1NszCtKM31",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "b***********@campus.test",
+      "created": "2026-12-13T13:46:21.053+08:00"
+    },
+    {
+      "id": "5k42UqJNVfsPqhBMznV4vE",
+      "subject": "Kode OTP Registrasi CampusEvent",
+      "to_masked": "b***********@campus.test",
+      "created": "2026-12-13T13:47:21.794+08:00"
+    }
+  ],
+  "fatal_error": null
+}

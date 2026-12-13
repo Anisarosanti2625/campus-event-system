@@ -1,0 +1,69 @@
+PASS - Login Mahasiswa uji berhasil (setup) :: {"status":200}
+PASS - GET /api/auth/csrf mengembalikan token 64 hex
+PASS - Login tanpa CSRF ditolak 403 :: {"status":403,"code":"CSRF_TOKEN_INVALID"}
+PASS - Login dengan CSRF salah ditolak 403 :: {"status":403}
+PASS - Login password salah ditolak 401 :: {"status":401,"code":"INVALID_CREDENTIALS"}
+PASS - Login valid mengembalikan user dan role mahasiswa :: {"status":200,"nim":"20250001","role":"mahasiswa"}
+PASS - Respons login tidak membocorkan password_hash :: {"raw_len":313}
+PASS - Session ID diregenerasi saat login (cegah session fixation) :: {"regenerated":true,"before_length":26,"after_length":26}
+PASS - Cookie sesi memiliki HttpOnly dan SameSite=Lax :: {"httponly":true,"samesite_lax":true}
+PASS - Cookie sesi dibatasi pada path aplikasi uji :: {"path_scoped":true}
+PASS - Cookie Secure tidak dipaksa pada localhost HTTP :: {"cookie_has_secure":false}
+PASS - HSTS tidak dikirim pada HTTP lokal :: {"hsts":null}
+PASS - CSRF token lama tidak berlaku setelah login (rotasi) :: {"status":403,"token_rotated":true}
+PASS - Session login tetap aktif setelah percobaan token lama :: {"status":200}
+PASS - Logout dengan token baru berhasil :: {"status":200}
+PASS - Setelah logout /api/auth/me menolak 401 :: {"status":401}
+PASS - Login dibatasi setelah 10 percobaan gagal (rate limit/lockout) :: {"statuses":[401,401,401,401,401,429],"retry_after":"299"}
+PASS - API Mahasiswa menolak anonim 401 :: {"status":401}
+PASS - API Panitia menolak anonim 401 :: {"status":401}
+PASS - Mahasiswa ditolak 403 pada API Panitia :: {"status":403}
+PASS - Login Panitia demo berhasil :: {"status":200}
+PASS - Panitia ditolak 403 pada API Mahasiswa :: {"status":403}
+PASS - Mahasiswa ditolak 403 saat verifikasi tiket :: {"status":403}
+PASS - Halaman Mahasiswa mengarahkan anonim ke login :: {"status":302,"location":"http://localhost:8080/campus-event-system-test/Public/login"}
+PASS - Mahasiswa diarahkan dari halaman Panitia ke dashboard Mahasiswa :: {"status":302,"location":"http://localhost:8080/campus-event-system-test/Public/mahasiswa/dashboard"}
+PASS - Panitia diarahkan dari halaman Mahasiswa ke dashboard Panitia :: {"status":302,"location":"http://localhost:8080/campus-event-system-test/Public/panitia/dashboard"}
+PASS - Panitia dapat membuat event kuota 2 :: {"status":201,"event_id":34}
+PASS - Klaim tiket tanpa CSRF ditolak 403 :: {"status":403}
+PASS - Mahasiswa 1 berhasil mengklaim tiket :: {"status":200,"code_prefix":"CES-2026","code_length":21}
+PASS - QR tiket dibuat lokal sebagai SVG (tanpa layanan pihak ketiga) :: {"status":200,"content_type":"image/svg+xml; charset=UTF-8"}
+PASS - QR tiket milik Mahasiswa lain ditolak 404 :: {"status":404}
+PASS - Klaim tiket ganda ditolak 409 :: {"status":409,"code":"TICKET_ALREADY_CLAIMED"}
+PASS - Mahasiswa 2 berhasil mengklaim tiket terakhir :: {"status":200}
+PASS - Klaim saat kuota habis ditolak 409 QUOTA_EXHAUSTED :: {"status":409,"code":"QUOTA_EXHAUSTED"}
+PASS - Counter tickets_issued konsisten dengan kuota (2/2) :: {"quota":2,"issued":2}
+PASS - Klaim event tidak ada ditolak 404 :: {"status":404}
+PASS - Klaim dengan event_id tidak valid ditolak 422 :: {"status":422}
+PASS - Panitia tidak dapat mengklaim tiket Mahasiswa (403) :: {"status":403}
+PASS - Panitia kedua dapat login :: {"status":200}
+PASS - Verifikasi tiket tanpa CSRF ditolak 403 :: {"status":403}
+PASS - Panitia pemilik event dapat memverifikasi tiket :: {"status":200,"code":"VALID"}
+PASS - Check-in tiket valid berhasil :: {"status":200,"ticket_status":"checked_in"}
+PASS - Check-in ganda ditolak 409 ALREADY_CHECKED_IN :: {"status":409,"code":"ALREADY_CHECKED_IN"}
+PASS - Database menandai tiket checked_in dengan waktu check-in :: {"row":{"status":"checked_in","checked_in_at":"2026-12-13 13:47:56"}}
+PASS - Verifikasi tiket pada event yang salah ditolak 409 WRONG_EVENT :: {"status":409,"code":"WRONG_EVENT"}
+PASS - Panitia lain tidak dapat memverifikasi tiket event bukan miliknya (404) :: {"status":404,"code":"EVENT_NOT_FOUND"}
+PASS - Panitia lain tidak dapat check-in event bukan miliknya (404) :: {"status":404,"code":"EVENT_NOT_FOUND"}
+PASS - Mahasiswa tidak dapat melakukan check-in (403) :: {"status":403}
+PASS - Kode tiket dengan injeksi SQL ditolak sebagai tidak ditemukan (404) :: {"status":404,"code":"NOT_FOUND"}
+PASS - Event dengan payload XSS dapat dibuat (setup) :: {"status":201}
+PASS - Halaman daftar event meng-escape payload script :: {"status":200,"escaped":true}
+PASS - Halaman beranda tidak memuat payload XSS mentah :: {"status":200}
+PASS - Halaman panitia tidak memuat payload XSS mentah :: {"status":200}
+PASS - API event mengembalikan JSON (bukan HTML) untuk payload XSS :: {"status":200,"content_type":"application/json; charset=UTF-8"}
+PASS - Login dengan payload SQL injection ditolak 401 (tanpa bypass) :: {"status":401,"code":"INVALID_CREDENTIALS"}
+PASS - Login dengan injeksi email tetap 401 :: {"status":401}
+PASS - Lookup NIM dengan injeksi SQL ditolak generik tanpa data mahasiswa :: {"status":404,"code":"STUDENT_NOT_FOUND"}
+PASS - ID event dengan injeksi path ditolak (400/404) :: {"status":400}
+PASS - .env diabaikan Git dan .env.example tetap disediakan sebagai contoh :: {"env_ignored":true}
+PASS - File sensitif tidak dapat diakses langsung via web (log/backup/config/.env) :: {"/Storage/backups/campus_event_system_before_phase1_20261212_160256.sql":404,"/Storage/logs/app.log":404,"/Config/database.php":404,"/.env":403,"/.env.example":403}
+PASS - .gitignore mengabaikan Storage/backups (dump SQL berisi data) :: {"has_storage_backups_rule":true}
+PASS - Debug dibaca dari environment dan tidak hardcoded true
+PASS - Kredensial database dibaca dari environment
+PASS - Cookie Secure dan HSTS dapat dikonfigurasi per environment
+PASS - Halaman tiket memakai QR lokal, bukan layanan eksternal
+PASS - Endpoint registrasi legacy dinonaktifkan (410) :: {"activation_status":410,"register_status":410}
+PASS - Database utama tidak berubah selama audit :: {"before":{"users":4,"students":6,"registration_otps":0,"events":3,"tickets":1,"student_activations":3},"after":{"users":4,"students":6,"registration_otps":0,"events":3,"tickets":1,"student_activations":3}}
+
+TOTAL 67 | PASS 67 | FAIL 0 | VERDICT LULUS

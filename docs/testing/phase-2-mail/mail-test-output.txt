@@ -1,0 +1,4 @@
+﻿SMTP   : 127.0.0.1:1025 (auth=tidak)
+Tujuan : otp-test@campus.test
+Subject: [CampusEvent] Uji Email - 2026-12-12 15:25:54
+STATUS : TERKIRIM

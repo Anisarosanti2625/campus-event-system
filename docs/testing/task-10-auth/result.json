@@ -1,0 +1,263 @@
+{
+    "overall_pass": true,
+    "total": 51,
+    "passed": 51,
+    "failed": 0,
+    "checks": [
+        {
+            "name": "CSRF token terbaca dari halaman login",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Halaman login menampilkan kolom NIM/Email",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Halaman register menampilkan NIM, kode aktivasi, password & konfirmasi",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Validasi NIM + kode aktivasi valid mengembalikan nama & email",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Kode aktivasi salah ditolak (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Data mahasiswa tidak bocor saat kode salah",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "NIM tidak dikenal ditolak (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Data mahasiswa tidak bocor saat NIM tidak cocok",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Konfirmasi password tidak cocok ditolak (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Password kurang dari 8 karakter ditolak (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Validasi gagal tidak menghabiskan kode aktivasi",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Registrasi valid berhasil (201)",
+            "pass": true,
+            "detail": "HTTP 201"
+        },
+        {
+            "name": "Akun Mahasiswa dibuat dengan NIM yang benar",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Nama & email diambil dari data server, bukan input klien",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Role akun baru adalah mahasiswa",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Password disimpan sebagai hash bcrypt yang valid",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Kode aktivasi ditandai used_at setelah registrasi",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Kode yang sudah dipakai ditolak saat validasi (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Data mahasiswa tidak bocor saat kode sudah dipakai",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Registrasi ulang dengan kode yang sudah dipakai ditolak (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Tidak ada akun ganda untuk satu NIM",
+            "pass": true,
+            "detail": "jumlah=1"
+        },
+        {
+            "name": "NIM yang sudah punya akun ditolak walau kode baru (422)",
+            "pass": true,
+            "detail": "HTTP 422"
+        },
+        {
+            "name": "Kode pada percobaan NIM duplikat tidak ikut terpakai",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Registrasi mahasiswa kedua berhasil (201)",
+            "pass": true,
+            "detail": "HTTP 201"
+        },
+        {
+            "name": "Data mahasiswa kedua tetap berasal dari server",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Login NIM dengan password salah ditolak (401)",
+            "pass": true,
+            "detail": "HTTP 401"
+        },
+        {
+            "name": "Login Mahasiswa dengan NIM + password berhasil",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Session login tersimpan pada cookie",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Session terautentikasi mengembalikan pengguna aktif",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Login berbasis email tetap kompatibel",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Login Panitia dengan email tetap berjalan",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Mahasiswa tidak dapat mengakses API Panitia (403)",
+            "pass": true,
+            "detail": "HTTP 403"
+        },
+        {
+            "name": "Panitia tidak dapat mengakses API Mahasiswa (403)",
+            "pass": true,
+            "detail": "HTTP 403"
+        },
+        {
+            "name": "Daftar event Mahasiswa tetap berfungsi",
+            "pass": true,
+            "detail": "events=3"
+        },
+        {
+            "name": "Detail event tetap berfungsi",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Klaim tiket tetap berfungsi",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Klaim tiket ganda tetap ditolak (409)",
+            "pass": true,
+            "detail": "HTTP 409"
+        },
+        {
+            "name": "Daftar tiket Mahasiswa tetap berfungsi",
+            "pass": true,
+            "detail": "tickets=1"
+        },
+        {
+            "name": "Halaman Tiket Saya menampilkan kode tiket & QR Code",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Verifikasi tiket oleh Panitia tetap berfungsi",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Check-in tiket oleh Panitia tetap berfungsi",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Verifikasi ulang setelah check-in ditolak",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Data peserta Panitia tetap berfungsi",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Halaman Dashboard Mahasiswa dapat dibuka",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Halaman Jelajah Event dapat dibuka",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Halaman Dashboard Panitia dapat dibuka",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Halaman Kelola Event dapat dibuka",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Halaman Scan QR dapat dibuka",
+            "pass": true,
+            "detail": "HTTP 200"
+        },
+        {
+            "name": "Tidak ada NIM ganda di tabel users",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "name": "Kode aktivasi yang berhasil dipakai tercatat",
+            "pass": true,
+            "detail": "used=2"
+        },
+        {
+            "name": "Akun hasil registrasi terhubung ke kode aktivasi yang terpakai",
+            "pass": true,
+            "detail": ""
+        }
+    ]
+}

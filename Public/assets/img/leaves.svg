@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" width="420" height="380" role="img" aria-label="Ilustrasi ornamen dedaunan">
+  <defs>
+    <path id="leaf" d="M0 0 C 16 -22 52 -24 74 0 C 52 24 16 22 0 0 Z"/>
+    <linearGradient id="leafMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0F766E" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9B15C" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#C9A24B" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- main branch -->
+  <path d="M406 10 C 356 56 330 104 300 150 C 268 200 224 248 176 300 C 160 318 148 330 138 342"
+        fill="none" stroke="#B8933F" stroke-opacity="0.62" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- secondary sprig -->
+  <path d="M372 44 C 344 70 330 96 322 126" fill="none" stroke="#0F766E" stroke-opacity="0.42" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- mint leaves -->
+  <g fill="url(#leafMint)" stroke="#0F766E" stroke-opacity="0.42" stroke-width="1">
+    <use href="#leaf" transform="translate(372 52) rotate(-38) scale(0.80)"/>
+    <use href="#leaf" transform="translate(340 96) rotate(-26) scale(0.92)"/>
+    <use href="#leaf" transform="translate(352 112) rotate(24) scale(0.74)"/>
+    <use href="#leaf" transform="translate(306 148) rotate(-34) scale(0.96)"/>
+    <use href="#leaf" transform="translate(316 166) rotate(22) scale(0.78)"/>
+    <use href="#leaf" transform="translate(272 198) rotate(-38) scale(1.00)"/>
+    <use href="#leaf" transform="translate(282 218) rotate(24) scale(0.80)"/>
+    <use href="#leaf" transform="translate(234 248) rotate(-42) scale(0.94)"/>
+    <use href="#leaf" transform="translate(244 266) rotate(20) scale(0.74)"/>
+    <use href="#leaf" transform="translate(198 292) rotate(-44) scale(0.88)"/>
+  </g>
+
+  <!-- gold accent leaves -->
+  <g fill="url(#leafGold)" stroke="#C9A24B" stroke-opacity="0.62" stroke-width="1">
+    <use href="#leaf" transform="translate(330 126) rotate(46) scale(0.62)"/>
+    <use href="#leaf" transform="translate(256 224) rotate(42) scale(0.58)"/>
+    <use href="#leaf" transform="translate(160 322) rotate(34) scale(0.60)"/>
+  </g>
+
+  <!-- berries -->
+  <g fill="#C9A24B">
+    <circle cx="386" cy="34" r="3" opacity="0.85"/>
+    <circle cx="360" cy="74" r="2.4" opacity="0.75"/>
+    <circle cx="292" cy="184" r="2.6" opacity="0.75"/>
+    <circle cx="214" cy="278" r="2.4" opacity="0.68"/>
+  </g>
+
+  <!-- fine gold arcs -->
+  <path d="M398 26 C 368 44 350 72 344 100" fill="none" stroke="#C9A24B" stroke-opacity="0.55" stroke-width="1"/>
+  <path d="M340 130 C 310 148 292 176 286 204" fill="none" stroke="#C9A24B" stroke-opacity="0.42" stroke-width="1"/>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640" preserveAspectRatio="none" role="img" aria-label="Ilustrasi gelombang dekoratif toska dan emas">
+  <defs>
+    <linearGradient id="waveBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9DDD0" stop-opacity="0.18"/>
+      <stop offset="0.45" stop-color="#9FD6C8" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#DDF2EA" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="waveMid" x1="0" y1="0.2" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#C6EBE0" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#B5E2D4" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#E6F6F1" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="waveFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDF8F3" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#EEF8F4" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#F8F6F0" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="waveGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A24B" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#D9B96E" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#D9B96E" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#D9B96E" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="soften">
+      <rect x="0" y="0" width="1600" height="640" fill="url(#fadeTop)"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#soften)">
+    <!-- back wave - diagonal flow -->
+    <path d="M-20 320 C 180 260 360 360 620 300 C 900 236 1120 210 1360 270 C 1480 300 1560 290 1620 280 L1620 640 L-20 640 Z"
+          fill="url(#waveBack)"/>
+
+    <!-- gold accent following the back wave -->
+    <path d="M-20 336 C 180 276 360 376 620 316 C 900 252 1120 226 1360 286 C 1480 316 1560 306 1620 296"
+          fill="none" stroke="url(#waveGold)" stroke-width="2.2"/>
+
+    <!-- middle wave -->
+    <path d="M-20 410 C 220 350 420 430 700 390 C 980 348 1180 300 1400 360 C 1500 388 1560 378 1620 368 L1620 640 L-20 640 Z"
+          fill="url(#waveMid)"/>
+
+    <!-- second gold accent -->
+    <path d="M-20 426 C 220 366 420 446 700 406 C 980 364 1180 316 1400 376 C 1500 404 1560 394 1620 384"
+          fill="none" stroke="#D9B96E" stroke-opacity="0.42" stroke-width="1.6"/>
+
+    <!-- front wave -->
+    <path d="M-20 500 C 260 450 500 520 800 486 C 1080 452 1260 420 1460 468 C 1540 492 1585 488 1620 482 L1620 640 L-20 640 Z"
+          fill="url(#waveFront)"/>
+
+    <!-- deepest wave merging into page background -->
+    <path d="M-20 572 C 300 540 560 590 860 565 C 1140 542 1340 530 1500 552 C 1560 560 1600 558 1620 556 L1620 640 L-20 640 Z"
+          fill="#F8F6F0" fill-opacity="0.78"/>
+
+    <!-- fine highlight line -->
+    <path d="M-20 512 C 260 462 500 532 800 498 C 1080 464 1260 432 1460 480 C 1540 504 1585 500 1620 494"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.2"/>
+  </g>
+
+  <!-- gold sparkle dots -->
+  <g fill="#C9A24B">
+    <circle cx="260" cy="350" r="2.8" opacity="0.45"/>
+    <circle cx="980" cy="360" r="2.4" opacity="0.42"/>
+    <circle cx="1360" cy="438" r="2.8" opacity="0.40"/>
+  </g>
+</svg>

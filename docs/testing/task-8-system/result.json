@@ -1,0 +1,408 @@
+{
+  "task": "TASK 8",
+  "scenario": "Pengujian sistem end-to-end pada database & aplikasi uji terpisah",
+  "generated_at": "2026-12-11T12:15:41.015Z",
+  "environment": {
+    "php": "8.2.12 (XAMPP)",
+    "database": "MariaDB 10.4.32",
+    "web_server": "Apache (XAMPP)",
+    "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
+    "test_database": "campus_event_system_test",
+    "main_database": "campus_event_system"
+  },
+  "isolation": {
+    "test_database": "campus_event_system_test",
+    "test_app_url": "http://localhost:8080/campus-event-system-test/Public",
+    "main_database_snapshot_unchanged": true
+  },
+  "coverage": [
+    "Registrasi & login Mahasiswa",
+    "Login Panitia",
+    "Pembatasan hak akses berbasis role",
+    "Pengelolaan event (tambah, ubah, hapus)",
+    "Pencarian dan detail event",
+    "Klaim tiket",
+    "Pencegahan tiket ganda",
+    "Pembatasan kuota tiket",
+    "Pembuatan QR Code tiket",
+    "Verifikasi tiket",
+    "Check-in peserta",
+    "Penanganan kondisi gagal (validasi, CSRF, tanpa login, event salah)",
+    "Klaim bersamaan (lihat bukti TASK 6.9)"
+  ],
+  "summary": {
+    "total_checks": 49,
+    "passed": 49,
+    "failed": 0,
+    "functional_checks": 40,
+    "database_checks": 9
+  },
+  "criteria": [
+    {
+      "id": "public_home",
+      "description": "Halaman utama dapat diakses",
+      "expected": "200",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "public_login_page",
+      "description": "Halaman login dapat diakses",
+      "expected": "200",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "public_register_page",
+      "description": "Halaman registrasi dapat diakses",
+      "expected": "200",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "anonymous_api_rejected",
+      "description": "API tanpa login ditolak",
+      "expected": "401",
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "id": "invalid_login",
+      "description": "Login dengan kredensial salah ditolak",
+      "expected": "401 INVALID_CREDENTIALS",
+      "actual": "401 INVALID_CREDENTIALS",
+      "pass": true
+    },
+    {
+      "id": "register_three_mahasiswa",
+      "description": "Registrasi 3 Mahasiswa berhasil",
+      "expected": "3 x 201",
+      "actual": "201,201,201",
+      "pass": true
+    },
+    {
+      "id": "duplicate_email_rejected",
+      "description": "Registrasi dengan email terpakai ditolak",
+      "expected": "422 VALIDATION_ERROR",
+      "actual": "422 VALIDATION_ERROR",
+      "pass": true
+    },
+    {
+      "id": "login_mahasiswa",
+      "description": "Login Mahasiswa berhasil",
+      "expected": "mahasiswa",
+      "actual": "mahasiswa",
+      "pass": true
+    },
+    {
+      "id": "mahasiswa_list_events",
+      "description": "Mahasiswa dapat memuat daftar event",
+      "expected": ">= 1 event",
+      "actual": "200 / 1",
+      "pass": true
+    },
+    {
+      "id": "mahasiswa_search_event",
+      "description": "Pencarian event mengembalikan hasil yang cocok",
+      "expected": "semua mengandung \"Seminar\"",
+      "actual": "1 hasil",
+      "pass": true
+    },
+    {
+      "id": "mahasiswa_event_detail",
+      "description": "Detail event menampilkan data sesuai database",
+      "expected": "id cocok & claimed=false",
+      "actual": "id=1 claimed=false",
+      "pass": true
+    },
+    {
+      "id": "event_not_found",
+      "description": "Detail event tidak ada mengembalikan 404",
+      "expected": "404 EVENT_NOT_FOUND",
+      "actual": "404 EVENT_NOT_FOUND",
+      "pass": true
+    },
+    {
+      "id": "login_panitia",
+      "description": "Login Panitia berhasil",
+      "expected": "panitia",
+      "actual": "panitia",
+      "pass": true
+    },
+    {
+      "id": "panitia_dashboard",
+      "description": "Dashboard Panitia memuat data",
+      "expected": "200",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "panitia_create_event",
+      "description": "Panitia dapat membuat event",
+      "expected": "201",
+      "actual": 201,
+      "pass": true
+    },
+    {
+      "id": "panitia_create_event2",
+      "description": "Panitia dapat membuat event kedua",
+      "expected": "201",
+      "actual": 201,
+      "pass": true
+    },
+    {
+      "id": "panitia_update_event",
+      "description": "Panitia dapat mengubah event",
+      "expected": "200 & nama berubah",
+      "actual": "200 / Workshop Uji TASK8 (diperbarui)",
+      "pass": true
+    },
+    {
+      "id": "event_validation",
+      "description": "Pembuatan event tanpa nama ditolak",
+      "expected": "422 VALIDATION_ERROR",
+      "actual": "422 VALIDATION_ERROR",
+      "pass": true
+    },
+    {
+      "id": "panitia_delete_event",
+      "description": "Panitia dapat menghapus event tanpa tiket",
+      "expected": "200 lalu 404",
+      "actual": "200 lalu 404",
+      "pass": true
+    },
+    {
+      "id": "claim_success_1",
+      "description": "Mahasiswa 1 berhasil klaim tiket",
+      "expected": "200 & tiket terbit",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "claim_success_2",
+      "description": "Mahasiswa 2 berhasil klaim tiket (kuota terisi)",
+      "expected": "200",
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "id": "claim_duplicate",
+      "description": "Klaim ulang oleh Mahasiswa yang sama ditolak",
+      "expected": "409 TICKET_ALREADY_CLAIMED",
+      "actual": "409 TICKET_ALREADY_CLAIMED",
+      "pass": true
+    },
+    {
+      "id": "claim_quota_exhausted",
+      "description": "Klaim saat kuota habis ditolak",
+      "expected": "409 QUOTA_EXHAUSTED",
+      "actual": "409 QUOTA_EXHAUSTED",
+      "pass": true
+    },
+    {
+      "id": "claim_event_missing",
+      "description": "Klaim event tidak ada mengembalikan 404",
+      "expected": "404 EVENT_NOT_FOUND",
+      "actual": "404 EVENT_NOT_FOUND",
+      "pass": true
+    },
+    {
+      "id": "mahasiswa_ticket_list",
+      "description": "Halaman Tiket Saya memuat tiket milik Mahasiswa",
+      "expected": "1 tiket berstatus issued",
+      "actual": "issued",
+      "pass": true
+    },
+    {
+      "id": "event_detail_claimed",
+      "description": "Detail event menandai tiket sudah diklaim",
+      "expected": "claimed=true",
+      "actual": "true",
+      "pass": true
+    },
+    {
+      "id": "qr_code_created",
+      "description": "Tiket menampilkan QR Code berisi kode tiket",
+      "expected": "HTML memuat QR + kode",
+      "actual": "qr=true, code=true",
+      "pass": true
+    },
+    {
+      "id": "panitia_participants",
+      "description": "Panitia melihat data peserta event",
+      "expected": "2 peserta",
+      "actual": "200 / 2",
+      "pass": true
+    },
+    {
+      "id": "verify_ticket_valid",
+      "description": "Verifikasi tiket valid berhasil",
+      "expected": "200 VALID",
+      "actual": "200 VALID",
+      "pass": true
+    },
+    {
+      "id": "checkin_ticket",
+      "description": "Check-in tiket berhasil",
+      "expected": "200 & status checked_in",
+      "actual": "200 / checked_in",
+      "pass": true
+    },
+    {
+      "id": "verify_checked_in",
+      "description": "Verifikasi tiket yang sudah check-in ditolak",
+      "expected": "409 ALREADY_CHECKED_IN",
+      "actual": "409 ALREADY_CHECKED_IN",
+      "pass": true
+    },
+    {
+      "id": "verify_wrong_event",
+      "description": "Verifikasi tiket pada event salah ditolak",
+      "expected": "409 WRONG_EVENT",
+      "actual": "409 WRONG_EVENT",
+      "pass": true
+    },
+    {
+      "id": "verify_invalid_code",
+      "description": "Verifikasi kode tiket tidak valid ditolak",
+      "expected": "404 NOT_FOUND",
+      "actual": "404 NOT_FOUND",
+      "pass": true
+    },
+    {
+      "id": "mahasiswa_status_checked_in",
+      "description": "Status check-in tampil di Tiket Saya",
+      "expected": "checked_in",
+      "actual": "checked_in",
+      "pass": true
+    },
+    {
+      "id": "quota_below_issued",
+      "description": "Kuota tidak boleh lebih kecil dari tiket terbit",
+      "expected": "422 QUOTA_BELOW_ISSUED",
+      "actual": "422 QUOTA_BELOW_ISSUED",
+      "pass": true
+    },
+    {
+      "id": "delete_event_with_tickets",
+      "description": "Event bertiket tidak dapat dihapus",
+      "expected": "409 EVENT_HAS_TICKETS",
+      "actual": "409 EVENT_HAS_TICKETS",
+      "pass": true
+    },
+    {
+      "id": "csrf_missing",
+      "description": "Request tanpa CSRF token ditolak",
+      "expected": "403 CSRF_TOKEN_INVALID",
+      "actual": "403 CSRF_TOKEN_INVALID",
+      "pass": true
+    },
+    {
+      "id": "role_mahasiswa_blocked",
+      "description": "Mahasiswa tidak boleh mengakses API Panitia",
+      "expected": "403",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "id": "role_panitia_blocked",
+      "description": "Panitia tidak boleh mengakses API Mahasiswa",
+      "expected": "403",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "id": "unauth_claim",
+      "description": "Klaim tanpa login ditolak",
+      "expected": "401 UNAUTHENTICATED",
+      "actual": "401 UNAUTHENTICATED",
+      "pass": true
+    },
+    {
+      "id": "db_no_duplicate_users",
+      "description": "Tidak ada tiket ganda per Mahasiswa",
+      "expected": "0 grup",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "id": "db_no_duplicate_codes",
+      "description": "Kode tiket unik",
+      "expected": "unik semua",
+      "actual": "2/2",
+      "pass": true
+    },
+    {
+      "id": "db_no_overselling",
+      "description": "Tidak melebihi kuota",
+      "expected": "tiket<=kuota",
+      "actual": "2<=2",
+      "pass": true
+    },
+    {
+      "id": "db_consistent_counter",
+      "description": "Counter tickets_issued konsisten",
+      "expected": "issued==tiket",
+      "actual": "2==2",
+      "pass": true
+    },
+    {
+      "id": "db_quota_respected",
+      "description": "Kuota 2 terisi tepat 2 tiket",
+      "expected": "2 tiket / kuota 2",
+      "actual": "2 / 2",
+      "pass": true
+    },
+    {
+      "id": "db_checkin_state",
+      "description": "Satu tiket check-in, satu masih issued",
+      "expected": "1 checked_in, 1 issued",
+      "actual": "1 / 1",
+      "pass": true
+    },
+    {
+      "id": "db_seed_event_clean",
+      "description": "Event seed tidak tersentuh klaim",
+      "expected": "0 tiket",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "id": "db_deleted_event_gone",
+      "description": "Event uji hapus benar-benar terhapus",
+      "expected": "0 baris",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "id": "main_db_untouched",
+      "description": "Database utama tidak berubah",
+      "expected": "snapshot identik",
+      "actual": "identik",
+      "pass": true
+    }
+  ],
+  "db_assertions": {
+    "created_event_id": 2,
+    "quota": 2,
+    "tickets_in_event": 2,
+    "distinct_users_in_event": 2,
+    "duplicate_user_groups": 0,
+    "total_ticket_codes": 2,
+    "distinct_ticket_codes": 2,
+    "checked_in_count": 1,
+    "issued_count": 1,
+    "tickets_issued_column": 2,
+    "seed_event_tickets": 0,
+    "deleted_event_remaining": 0,
+    "no_duplicate_users": true,
+    "no_duplicate_codes": true,
+    "no_overselling": true,
+    "issued_equals_actual": true,
+    "quota_respected": true,
+    "one_checked_in_one_issued": true,
+    "seed_event_has_no_tickets": true,
+    "deleted_event_gone": true
+  },
+  "overall_pass": true
+}

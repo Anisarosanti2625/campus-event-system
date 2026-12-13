@@ -1,0 +1,15 @@
+{
+    "timestamp": "2026-12-13T05:37:38+00:00",
+    "total": 1,
+    "messages": [
+        {
+            "ID": "2mSWZwDh9mnhWuSISVodE6",
+            "Subject": "Kode OTP Registrasi CampusEvent",
+            "Created": "2026-12-13T13:37:14.027+08:00",
+            "From": "no-reply@campus.test",
+            "To": [
+                "concurrent@test.local"
+            ]
+        }
+    ]
+}
